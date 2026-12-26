@@ -249,7 +249,7 @@ object UsbDacProbe {
                     .map { device.getInterface(it) }
                     .firstOrNull {
                         it.interfaceClass == UsbConstants.USB_CLASS_AUDIO &&
-                            it.interfaceSubClass == USB_SUBCLASS_AUDIOSTREAMING &&
+                            it.interfaceSubclass == USB_SUBCLASS_AUDIOSTREAMING &&
                             it.id == plan.interfaceNumber
                     } ?: continue
                 if (!connection.claimInterface(usbInterface, true)) continue
@@ -730,22 +730,6 @@ object UsbDacProbe {
         return labels.toList()
     }
 
-    private fun dsdWordBytes(packing: Int): Int = when (packing) {
-        UsbDsdPacking.U32_BE, UsbDsdPacking.U32_LE -> 4
-        UsbDsdPacking.U16_BE, UsbDsdPacking.U16_LE -> 2
-        else -> 1
-    }
-
-    private fun dsdBitsPerWord(packing: Int): Int = dsdWordBytes(packing) * 8
-
-    private fun dsdPackingName(packing: Int): String = when (packing) {
-        UsbDsdPacking.U32_BE -> "DSD_U32_BE"
-        UsbDsdPacking.U32_LE -> "DSD_U32_LE"
-        UsbDsdPacking.U16_BE -> "DSD_U16_BE"
-        UsbDsdPacking.U16_LE -> "DSD_U16_LE"
-        else -> "DSD_U8"
-    }
-
     private fun u8(bytes: ByteArray, offset: Int): Int = bytes[offset].toInt() and 0xFF
 
     private fun le16(bytes: ByteArray, offset: Int): Int =
@@ -768,4 +752,20 @@ object UsbDacProbe {
     private const val USB_SUBCLASS_AUDIOSTREAMING = 0x02
     private const val MIN_RATE = 8_000
     private const val MAX_RATE = 1_536_000
+}
+
+private fun dsdWordBytes(packing: Int): Int = when (packing) {
+    UsbDsdPacking.U32_BE, UsbDsdPacking.U32_LE -> 4
+    UsbDsdPacking.U16_BE, UsbDsdPacking.U16_LE -> 2
+    else -> 1
+}
+
+private fun dsdBitsPerWord(packing: Int): Int = dsdWordBytes(packing) * 8
+
+private fun dsdPackingName(packing: Int): String = when (packing) {
+    UsbDsdPacking.U32_BE -> "DSD_U32_BE"
+    UsbDsdPacking.U32_LE -> "DSD_U32_LE"
+    UsbDsdPacking.U16_BE -> "DSD_U16_BE"
+    UsbDsdPacking.U16_LE -> "DSD_U16_LE"
+    else -> "DSD_U8"
 }
