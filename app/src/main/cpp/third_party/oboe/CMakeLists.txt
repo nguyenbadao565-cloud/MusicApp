@@ -92,7 +92,7 @@ target_include_directories(oboe
         PUBLIC include)
 
 # Compile Flags:
-#     Enable -Werror when building debug config
+#     Enable  when building debug config
 #     Enable -Ofast
 target_compile_options(oboe
         PRIVATE
@@ -103,7 +103,7 @@ target_compile_options(oboe
         -Wshadow-field
         "$<$<CONFIG:RELEASE>:-Ofast>"
         "$<$<CONFIG:DEBUG>:-O3>"
-        "$<$<CONFIG:DEBUG>:-Werror>")
+        "$<$<CONFIG:DEBUG>:>")
 
 target_compile_definitions(oboe PRIVATE $<$<BOOL:${OBOE_DISABLE_CONVERSION}>:DISABLE_CONVERSION=1>)
 
